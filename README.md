@@ -16,12 +16,45 @@ Low-level design implementation for a Smart Parking Lot backend system.
 - In-memory data structures
 
 ## Project Structure
-- `src/com/smartparking/model` - domain entities
-- `src/com/smartparking/service` - parking orchestration and allocation
-- `src/com/smartparking/strategy` - fee strategies
-- `src/com/smartparking/console` - menu-driven entry point
-- `design/schema.sql` - database schema design
-- `design/notes.md` - design notes
+
+## 📁 Project Structure
+
+```text
+SmartParkingLotLLD/
+│
+├── src/
+│   └── com/
+│       └── smartparking/
+│           │
+│           ├── model/                 # Domain entities
+│           │   ├── Vehicle.java
+│           │   ├── ParkingSpot.java
+│           │   ├── Ticket.java
+│           │   ├── ParkingFloor.java
+│           │   └── enums/
+│           │       ├── VehicleType.java
+│           │       └── SpotType.java
+│           │
+│           ├── service/               # Core business logic
+│           │   ├── ParkingService.java
+│           │   ├── AllocationService.java
+│           │   ├── TicketService.java
+│           │   └── ExitService.java
+│           │
+│           ├── strategy/              # Strategy Pattern (Fee calculation)
+│           │   ├── FeeStrategy.java
+│           │   ├── HourlyFeeStrategy.java
+│           │   ├── DailyFeeStrategy.java
+│           │   └── FlatRateStrategy.java
+│           │
+│           └── console/               # Menu-driven interface
+│               ├── ParkingConsoleApp.java
+│               └── MenuHandler.java
+│
+└── design/
+    ├── schema.sql                     # Database schema design
+    └── notes.md                       # Design decisions & architecture notes
+```
 
 ## Run
 ```bash
